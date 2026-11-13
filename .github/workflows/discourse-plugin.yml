@@ -9,9 +9,13 @@ on:
 jobs:
   ci:
     uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
   ci-release-2026-10:
     uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
     with:
       core_ref: release/2026.10
       skip_linting: true
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
