@@ -1,0 +1,7 @@
+en:
+  site_settings:
+    wb_ask_ai_enabled: "Ask AI interface: the \"Ask AI\" button, progress bar, answer feedback and consent dialog. Works together with the wb-ask-ai-link plugin."
+    wb_ask_ai_button_categories: "Categories whose topics show the \"Ask AI\" button. Leave empty to show it everywhere."
+    wb_ask_ai_consent_version: "Version of the consent text, saved together with the user's consent."
+    wb_ask_ai_consent_url: "Link to the full consent document."
+    wb_ask_ai_feedback_reactions: "Two discourse-reactions reactions for \"helped\" and \"did not help\", in this order."

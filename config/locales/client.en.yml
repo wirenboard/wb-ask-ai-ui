@@ -1,0 +1,55 @@
+en:
+  js:
+    wb_ask_ai:
+      button:
+        label: "Ask AI"
+        title: "Pass the question to the Wiren Board AI assistant"
+      turn:
+        queued: "Waiting in the queue"
+        working: "Preparing an answer…"
+        finishing: "Publishing the answer…"
+        stopping: "Stopping…"
+        stopped: "Stopped"
+        answered: "The assistant answered below"
+        elapsed: "Elapsed %{time}"
+        stop: "Stop"
+        go_to_answer: "Go to answer"
+        retry: "Ask again"
+        reasons:
+          quota: "The AI request limit is reached. Try again later."
+          gateway_unavailable: "The assistant is temporarily unavailable. Try again later."
+          busy: "The assistant is busy now. Try again later."
+          not_allowed: "The assistant cannot answer in this topic."
+          timeout: "The answer never came. Try again later."
+          error: "Could not get an answer. Try again later."
+      consent:
+        title: "Pass the question to AI?"
+        description: "The AI gets the text of this post and the topic context it needs. The answer appears in the topic."
+        terms: "Data processing terms"
+        agree: "I agree to pass this data to an external AI provider"
+        cancel: "Cancel"
+        continue: "Continue"
+        saved: "Consent saved"
+        saved_ask_again: "Consent saved. Call the AI again."
+        revoke_in_profile: "Revoke in your profile"
+      preferences:
+        title: "Wiren Board AI assistant"
+        description: "Consent to pass your posts, attachments and topic context to an external AI provider. Without it the AI assistant does not answer you."
+        granted: "Consent given, terms version %{version}."
+        not_granted: "No consent given."
+        revoke: "Revoke consent"
+      feedback:
+        question: "Did the answer help?"
+        helped: "Helped"
+        not_helped: "Did not help"
+        comment_open: "Tell us what was wrong"
+        comment_title: "What was wrong?"
+        comment_description: "Only the staff will see your comment; it helps improve the assistant. To get an answer, write in the topic."
+        comment_send: "Send"
+        comment_cancel: "Cancel"
+        comment_thanks: "Thanks, your comment is saved. If the question remains, write in the topic."
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          wb_ask_ai_ui: "WB Ask AI: interface"

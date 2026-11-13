@@ -1,0 +1,123 @@
+.wb-ask-ai-turn {
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border-radius: var(--d-border-radius);
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+
+  &.--failed {
+    background: var(--highlight-low);
+    border-color: var(--highlight-high);
+  }
+
+  &__icon {
+    color: var(--primary-medium);
+  }
+
+  &.--answered &__icon {
+    color: var(--success);
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__title {
+    font-weight: bold;
+  }
+
+  &__detail,
+  &__elapsed {
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5em;
+    flex-wrap: wrap;
+  }
+
+  // On a phone the buttons go under the text, as on the mockups.
+  @media screen and (width <= 550px) {
+    flex-wrap: wrap;
+
+    &__actions {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.wb-ask-ai-consent {
+  margin: 1em 0;
+  padding: 1em;
+  border-radius: var(--d-border-radius);
+  border: 1px solid var(--primary-low);
+
+  &__title {
+    font-weight: bold;
+    margin-bottom: 0.5em;
+  }
+
+  &__agree {
+    display: flex;
+    gap: 0.5em;
+    align-items: flex-start;
+    margin: 0.75em 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5em;
+    justify-content: flex-end;
+  }
+}
+
+.wb-ask-ai-consent-saved {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-radius: var(--d-border-radius);
+  background: var(--success-low);
+  color: var(--success);
+
+  a {
+    margin-left: 0.5em;
+  }
+}
+
+.wb-ask-ai-feedback {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.75em 0;
+
+  &__question {
+    color: var(--primary-medium);
+  }
+
+  &__comment,
+  &__thanks {
+    flex-basis: 100%;
+  }
+
+  &__thanks {
+    color: var(--primary-medium);
+  }
+
+  .btn.--chosen {
+    background: var(--tertiary-low);
+    border-color: var(--tertiary);
+  }
+}
+
+// The AI footer the gateway appends to its answers; see the contract, section 6.
+.cooked .d-wrap[data-wrap="wb-ask-ai-link-footer"] {
+  margin-top: 1em;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
