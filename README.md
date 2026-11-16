@@ -7,14 +7,16 @@
 
 - Кнопка «Позвать ИИ» под первым постом, видна автору темы.
 - Плашка хода у поста-вопроса: статус, таймер, «Остановить», ссылка на ответ или сбой.
-- Панель согласия под постом, отзыв согласия в настройках аккаунта.
+- Панель согласия под постом, отзыв согласия в настройках аккаунта. Версию текста согласия задаёт
+  связь (`wb_ask_ai_link_consent_version`).
 - «Помогло / Не помогло» под ответом бота на реакциях discourse-reactions, к «Не помогло» —
   комментарий.
 - Подпись ИИ в ответе серая.
 
 Без плагина связи `wb-ask-ai-link` или при выключенном `wb_ask_ai_link_enabled` ничего не показывает.
-От связи нужны маршрут `posts/{id}/feedback` и поля `wb_ask_ai_link_turns`,
-`wb_ask_ai_link_answered`, `wb_ask_ai_link_message_bus_last_id` в JSON темы.
+От связи нужны маршрут `posts/{id}/feedback`, поля `wb_ask_ai_link_turns`,
+`wb_ask_ai_link_answered`, `wb_ask_ai_link_message_bus_last_id`, `wb_ask_ai_link_consent_post_id`
+в JSON темы и `wb_ask_ai_link_gateway_reply` в JSON поста.
 
 ## Настройки (Админка → Настройки → Плагины)
 
@@ -22,12 +24,15 @@
 |---|---|---|
 | `wb_ask_ai_enabled` | выключено | главный выключатель |
 | `wb_ask_ai_button_categories` | пусто | категории с кнопкой «Позвать ИИ»; пусто — все |
-| `wb_ask_ai_consent_version` | `1` | версия текста согласия, хранится вместе с согласием |
 | `wb_ask_ai_consent_url` | пусто | ссылка на полный текст согласия |
-| `wb_ask_ai_feedback_reactions` | `+1\|-1` | реакции «помогло» и «не помогло»; `-1` в discourse-reactions по умолчанию выключена |
+| `wb_ask_ai_feedback_reactions` | `+1\|-1` | реакции «помогло» и «не помогло» |
+
+Обе реакции из `wb_ask_ai_feedback_reactions` нужно включить в
+`discourse_reactions_enabled_reactions`: `-1` там по умолчанию выключена. Пока какая-то из них
+выключена, блок «Помогло / Не помогло» не показывается.
 
 ## Проверка
 
-30 фронтенд-тестов и системные спеки, зелёные на ядре `release/2026.10` (`ec293bd6ba`). Связь CI
-ставит рядом по `about.json` → `tests.requiredPlugins`, сквозной спек запускает её заглушку шлюза
-`script/gateway_stub.py` через `python3`.
+Фронтенд-тесты и системные спеки; CI гоняет их на ядре общего CI Discourse и на `release/2026.10`.
+Связь CI ставит рядом по `about.json` → `tests.requiredPlugins`, сквозной спек запускает её
+заглушку шлюза `script/gateway_stub.py` через `python3`.

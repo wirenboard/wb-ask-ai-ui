@@ -6,9 +6,6 @@ wb_ask_ai_ui:
     default: ""
     type: category_list
     client: true
-  wb_ask_ai_consent_version:
-    default: "1"
-    client: true
   wb_ask_ai_consent_url:
     default: ""
     client: true

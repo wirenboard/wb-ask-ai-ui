@@ -50,6 +50,7 @@ export default class WbAskAi extends Service {
   watch(topic) {
     this.unwatch();
     this.#topicId = topic.id;
+    this.consentPostId = topic.wb_ask_ai_link_consent_post_id ?? null;
     for (const record of topic.wb_ask_ai_link_turns || []) {
       const since = Date.parse(record.queued_at || record.started_at);
       this.receive({ ...record.event, since: Math.min(since, Date.now()) });
@@ -94,8 +95,9 @@ export default class WbAskAi extends Service {
     return !this.turns.has(post.id);
   }
 
-  // A stop by the gateway leaves the post busy until its partial answer lands.
-  canRetry(post) {
+  // A stop by the gateway leaves the post busy until its partial answer lands; a turn the client
+  // gave up on is gone on the server too.
+  canRetry(post, gaveUp = false) {
     const turn = this.turns.get(post?.id);
     if (
       !turn ||
@@ -105,6 +107,7 @@ export default class WbAskAi extends Service {
       return false;
     }
     return (
+      gaveUp ||
       RETRYABLE_EVENTS.includes(turn.event) ||
       (turn.event === "stopped" && !turn.requestId)
     );
@@ -155,6 +158,7 @@ export default class WbAskAi extends Service {
         since: data.since || now,
         text: null,
         requestId: null,
+        stopping: false,
       });
     } else if (data.event === "started") {
       turn.since = previous?.since || data.since || now;
@@ -217,7 +221,7 @@ export default class WbAskAi extends Service {
     try {
       await ajax("/wb-ask-ai-link/consent.json", {
         type: "POST",
-        data: { version: this.siteSettings.wb_ask_ai_consent_version },
+        data: { version: this.siteSettings.wb_ask_ai_link_consent_version },
       });
     } catch (error) {
       popupAjaxError(error);

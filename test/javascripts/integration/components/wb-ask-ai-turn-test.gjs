@@ -104,6 +104,42 @@ module("Integration | Component | wb-ask-ai-turn", function (hooks) {
       .hasText(i18n("wb_ask_ai.turn.reasons.timeout"));
   });
 
+  test("offers the author to ask again once the turn went silent", async function (assert) {
+    const silentSince = Date.now() - this.wbAskAi.turnTimeoutMs - 1000;
+    this.wbAskAi.turns.set(
+      21,
+      turn({ event: "status", since: silentSince, updatedAt: silentSince })
+    );
+    const post = { ...this.post, user_id: this.currentUser.id };
+
+    await render(
+      <template><WbAskAiTurn @outletArgs={{hash post=post}} /></template>
+    );
+
+    assert.dom(".wb-ask-ai-turn__retry").exists();
+  });
+
+  test("offers no retry under an answer, however old", async function (assert) {
+    const longAgo = Date.now() - this.wbAskAi.turnTimeoutMs - 1000;
+    this.wbAskAi.turns.set(
+      21,
+      turn({
+        event: "answered",
+        replyPostNumber: 2,
+        since: longAgo,
+        updatedAt: longAgo,
+      })
+    );
+    const post = { ...this.post, user_id: this.currentUser.id };
+
+    await render(
+      <template><WbAskAiTurn @outletArgs={{hash post=post}} /></template>
+    );
+
+    assert.dom(".wb-ask-ai-turn.--answered").exists();
+    assert.dom(".wb-ask-ai-turn__retry").doesNotExist();
+  });
+
   test("renders nothing for a post without a turn", async function (assert) {
     const post = this.post;
 

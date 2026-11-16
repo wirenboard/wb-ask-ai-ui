@@ -10,8 +10,6 @@ import DButton from "discourse/ui-kit/d-button";
 import dConcatClass from "discourse/ui-kit/helpers/d-concat-class";
 import { i18n } from "discourse-i18n";
 
-// The gateway marks its answers with this block; see the contract, section 6.
-const FOOTER_MARK = 'data-wrap="wb-ask-ai-link-footer"';
 const REACTION_FIELDS = [
   "current_user_reaction",
   "current_user_used_main_reaction",
@@ -21,15 +19,35 @@ const REACTION_FIELDS = [
 
 // "Did it help?" for the asker under a gateway answer, on discourse-reactions reactions.
 export default class WbAskAiFeedback extends Component {
-  // A bot post only: anyone can quote the footer or type the wrap block by hand.
+  // The link marks gateway answers by the same rule it takes the comment by.
   static shouldRender(args, context) {
     const post = args.post;
     return (
       !!context.currentUser &&
-      context.siteSettings.discourse_reactions_enabled === true &&
-      post?.user_id < 0 &&
+      post?.wb_ask_ai_link_gateway_reply === true &&
       post.topicCreatedById === context.currentUser.id &&
-      !!post.cooked?.includes(FOOTER_MARK)
+      WbAskAiFeedback.reactionsEnabled(context.siteSettings)
+    );
+  }
+
+  // discourse-reactions refuses a reaction outside its list, and -1 is off there by default.
+  static reactionsEnabled(siteSettings) {
+    if (siteSettings.discourse_reactions_enabled !== true) {
+      return false;
+    }
+    const enabled = [
+      (siteSettings.discourse_reactions_reaction_for_like || "").replace(
+        /-/g,
+        ""
+      ),
+      ...(siteSettings.discourse_reactions_enabled_reactions || "").split("|"),
+    ];
+    const chosen = (siteSettings.wb_ask_ai_feedback_reactions || "")
+      .split("|")
+      .filter(Boolean);
+    return (
+      chosen.length === 2 &&
+      chosen.every((reaction) => enabled.includes(reaction))
     );
   }
 

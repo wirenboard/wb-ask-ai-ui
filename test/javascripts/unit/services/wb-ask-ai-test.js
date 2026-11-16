@@ -103,6 +103,14 @@ module("Unit | Service | wb-ask-ai", function (hooks) {
     assert.strictEqual(this.service.consentPostId, 11);
   });
 
+  test("takes a consent request the author missed before the topic opened", function (assert) {
+    this.service.watch({ id: 5, wb_ask_ai_link_consent_post_id: 11 });
+    assert.strictEqual(this.service.consentPostId, 11);
+
+    this.service.watch({ id: 6 });
+    assert.strictEqual(this.service.consentPostId, null);
+  });
+
   test("takes the active turns of the topic it watches", function (assert) {
     this.service.watch({
       id: 5,
@@ -179,6 +187,26 @@ module("Unit | Service | wb-ask-ai", function (hooks) {
       this.service.canRetry(this.question),
       "the partial answer is coming"
     );
+  });
+
+  test("offers retry for a running turn only once the client gave up on it", function (assert) {
+    this.service.receive({ event: "started", post_id: 11, request_id: "r6" });
+
+    assert.false(this.service.canRetry(this.question));
+    assert.true(this.service.canRetry(this.question, true));
+  });
+
+  test("starts a new turn without the stop of the previous one", function (assert) {
+    this.service.receive({ event: "started", post_id: 11, request_id: "r5" });
+    this.service.turns.set(11, {
+      ...this.service.turns.get(11),
+      stopping: true,
+    });
+    this.service.receive({ event: "failed", post_id: 11, reason: "error" });
+
+    this.service.receive({ event: "queued", post_id: 11, user_id: 7 });
+
+    assert.false(this.service.turns.get(11).stopping);
   });
 
   test("shows stop to the author and to the stop groups, as the server allows", function (assert) {

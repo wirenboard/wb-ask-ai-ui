@@ -47,6 +47,21 @@ module("Unit | Service | wb-ask-ai | ask", function (hooks) {
     assert.false(this.service.turns.has(11));
   });
 
+  test("gives consent to the version of the text the link holds", async function (assert) {
+    getOwner(this).lookup(
+      "service:site-settings"
+    ).wb_ask_ai_link_consent_version = "2026-11";
+    let sentVersion;
+    pretender.post("/wb-ask-ai-link/consent.json", (request) => {
+      sentVersion = new URLSearchParams(request.requestBody).get("version");
+      return response({ required: true, granted: true, version: "2026-11" });
+    });
+
+    await this.service.giveConsent({ ...this.question, topic: null });
+
+    assert.strictEqual(sentVersion, "2026-11");
+  });
+
   test("opens the consent panel on a consent refusal", async function (assert) {
     pretender.post("/wb-ask-ai-link/posts/11/ask.json", () =>
       response(403, {

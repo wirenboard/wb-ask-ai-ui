@@ -131,7 +131,8 @@ export default class WbAskAiTurn extends Component {
   }
 
   get canRetry() {
-    return this.wbAskAi.canRetry(this.post);
+    const gaveUp = this.state === "failed" && this.failureReason === "timeout";
+    return this.wbAskAi.canRetry(this.post, gaveUp);
   }
 
   @action

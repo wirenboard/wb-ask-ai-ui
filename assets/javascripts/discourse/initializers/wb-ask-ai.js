@@ -17,7 +17,8 @@ export default {
 
     withPluginApi((api) => {
       api.addTrackedTopicProperties("wb_ask_ai_link_answered");
-      api.renderInOutlet("topic-above-post-stream", WbAskAiTopicWatcher);
+      // Not topic-above-post-stream: core drops it while the first post is not loaded.
+      api.renderInOutlet("topic-above-posts", WbAskAiTopicWatcher);
       api.renderAfterWrapperOutlet("post-content-cooked-html", WbAskAiTurn);
       api.renderAfterWrapperOutlet("post-content-cooked-html", WbAskAiConsent);
       api.renderAfterWrapperOutlet("post-content-cooked-html", WbAskAiFeedback);
