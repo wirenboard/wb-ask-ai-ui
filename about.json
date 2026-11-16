@@ -1,0 +1,7 @@
+{
+  "tests": {
+    "requiredPlugins": [
+      "git@github.com:wirenboard/wb-ask-ai-link.git"
+    ]
+  }
+}

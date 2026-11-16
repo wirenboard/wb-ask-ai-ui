@@ -1,0 +1,16 @@
+wb_ask_ai_ui:
+  wb_ask_ai_enabled:
+    default: false
+    client: true
+  wb_ask_ai_button_categories:
+    default: ""
+    type: category_list
+    client: true
+  wb_ask_ai_consent_url:
+    default: ""
+    client: true
+  wb_ask_ai_feedback_reactions:
+    default: "+1|-1"
+    type: list
+    list_type: simple
+    client: true
