@@ -51,15 +51,39 @@ module("Unit | Service | wb-ask-ai | ask", function (hooks) {
     getOwner(this).lookup(
       "service:site-settings"
     ).wb_ask_ai_link_consent_version = "2026-11";
-    let sentVersion;
+    let sent;
     pretender.post("/wb-ask-ai-link/consent.json", (request) => {
-      sentVersion = new URLSearchParams(request.requestBody).get("version");
-      return response({ required: true, granted: true, version: "2026-11" });
+      sent = new URLSearchParams(request.requestBody);
+      return response({
+        required: true,
+        granted: true,
+        version: "2026-11",
+        asked: false,
+      });
     });
 
     await this.service.giveConsent({ ...this.question, topic: null });
 
-    assert.strictEqual(sentVersion, "2026-11");
+    assert.strictEqual(sent.get("version"), "2026-11");
+    assert.strictEqual(sent.get("post_id"), "11");
+    assert.false(this.service.consentAsked);
+  });
+
+  test("does not ask again for a post the link sent along with the consent", async function (assert) {
+    let asks = 0;
+    pretender.post("/wb-ask-ai-link/consent.json", () =>
+      response({ required: true, granted: true, version: "1", asked: true })
+    );
+    pretender.post("/wb-ask-ai-link/posts/11/ask.json", () => {
+      asks += 1;
+      return response(202, { success: "OK", already: false });
+    });
+    this.service.canAsk = () => true;
+
+    await this.service.giveConsent(this.question);
+
+    assert.strictEqual(asks, 0);
+    assert.true(this.service.consentAsked);
   });
 
   test("opens the consent panel on a consent refusal", async function (assert) {
