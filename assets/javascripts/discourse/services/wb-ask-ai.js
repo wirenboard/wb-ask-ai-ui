@@ -23,6 +23,7 @@ export default class WbAskAi extends Service {
 
   @tracked consentPostId = null;
   @tracked consentSavedPostId = null;
+  @tracked consentAsked = false;
 
   turns = trackedMap();
 
@@ -71,6 +72,7 @@ export default class WbAskAi extends Service {
     this.turns.clear();
     this.consentPostId = null;
     this.consentSavedPostId = null;
+    this.consentAsked = false;
   }
 
   // Mirrors the server checks as far as the client knows; the server checks again.
@@ -217,11 +219,16 @@ export default class WbAskAi extends Service {
     }
   }
 
+  // The link sends a dialog post that waited by itself; the button post is asked from here.
   async giveConsent(post) {
+    let result;
     try {
-      await ajax("/wb-ask-ai-link/consent.json", {
+      result = await ajax("/wb-ask-ai-link/consent.json", {
         type: "POST",
-        data: { version: this.siteSettings.wb_ask_ai_link_consent_version },
+        data: {
+          version: this.siteSettings.wb_ask_ai_link_consent_version,
+          post_id: post.id,
+        },
       });
     } catch (error) {
       popupAjaxError(error);
@@ -229,7 +236,8 @@ export default class WbAskAi extends Service {
     }
     this.consentPostId = null;
     this.consentSavedPostId = post.id;
-    if (this.canAsk(post)) {
+    this.consentAsked = result?.asked === true;
+    if (!this.consentAsked && this.canAsk(post)) {
       await this.ask(post);
     }
     return true;

@@ -31,9 +31,9 @@ export default class WbAskAiConsent extends Component {
     return this.wbAskAi.consentSavedPostId === this.post.id;
   }
 
-  // Only the button asks again by itself; a mention or a later post has to be repeated.
+  // The button and a dialog post go to the bot by themselves; another call has to be repeated.
   get savedText() {
-    return this.post.post_number === 1
+    return this.post.post_number === 1 || this.wbAskAi.consentAsked
       ? i18n("wb_ask_ai.consent.saved")
       : i18n("wb_ask_ai.consent.saved_ask_again");
   }
