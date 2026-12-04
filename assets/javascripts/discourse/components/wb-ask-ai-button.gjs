@@ -25,7 +25,7 @@ export default class WbAskAiButton extends Component {
       ...attributes
       @action={{this.ask}}
       @disabled={{this.asking}}
-      @icon="wand-magic"
+      @icon="discourse-sparkles"
       @label="wb_ask_ai.button.label"
       @title="wb_ask_ai.button.title"
     />

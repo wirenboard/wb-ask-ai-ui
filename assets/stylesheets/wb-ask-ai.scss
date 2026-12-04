@@ -1,3 +1,17 @@
+// The forum's blue: darker on a light palette, lighter on a dark one.
+.post-action-menu__wb-ask-ai {
+  --d-button-flat-bg-color: var(--tertiary-very-low);
+  --d-button-flat-icon-color: var(--tertiary-hover);
+  --d-button-flat-icon-color--hover: var(--tertiary-hover);
+  --d-post-control-text-color: var(--tertiary-hover);
+  --d-post-control-text-color--hover: var(--tertiary-hover);
+  --d-post-control-background--hover: var(--tertiary-low);
+
+  &:focus-visible .d-icon {
+    color: var(--tertiary-hover);
+  }
+}
+
 .wb-ask-ai-turn {
   display: flex;
   gap: 0.75em;
