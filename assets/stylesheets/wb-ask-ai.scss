@@ -7,6 +7,7 @@
   --d-post-control-text-color--hover: var(--tertiary-hover);
   --d-post-control-background--hover: var(--tertiary-low);
 
+  // Core's .btn-flat:focus-visible .d-icon sets --primary and overrides the hover variable.
   &:focus-visible .d-icon {
     color: var(--tertiary-hover);
   }
