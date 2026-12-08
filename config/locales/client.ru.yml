@@ -2,7 +2,7 @@ ru:
   js:
     wb_ask_ai:
       button:
-        label: "Позвать ИИ"
+        label: "Спросить ИИ"
         title: "Передать вопрос ИИ-помощнику Wiren Board"
       turn:
         queued: "Ожидает очереди"
